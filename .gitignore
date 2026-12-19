@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+*.tsbuildinfo
+*.local
+.DS_Store
+/freebuff-sites-build/
+
+# Local test output and screenshots
+/artifacts/
+/shots/

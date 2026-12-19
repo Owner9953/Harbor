@@ -190,6 +190,8 @@ interface ConfirmState {
   onConfirm: () => void;
 }
 
+const REPO_URL = 'https://github.com/Owner9953/Harbor';
+
 const SORT_OPTIONS: { value: SortMode; label: string; name: string }[] = [
   { value: 'manual', label: 'Sort: Manual', name: 'manual order' },
   { value: 'title-asc', label: 'Sort: Title A–Z', name: 'Title A–Z' },
@@ -2937,6 +2939,13 @@ export default function App() {
               <p className="hero-help">
                 In your browser, open the bookmarks manager, choose Export, and save the HTML file.
                 Multiple files merge into one tree.
+              </p>
+              <p className="hero-repo">
+                Harbor is open source. See the code on{' '}
+                <a href={REPO_URL} target="_blank" rel="noreferrer">
+                  GitHub
+                </a>
+                .
               </p>
             </section>
           </div>

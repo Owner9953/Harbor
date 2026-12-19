@@ -3173,3 +3173,34 @@ button.note-indicator:hover {
     animation: none;
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/*  Open-source note                                                          */
+/* -------------------------------------------------------------------------- */
+
+.footer-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.footer-repo,
+.hero-repo a {
+  width: fit-content;
+  color: #a79af0;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(167, 154, 240, 0.35);
+}
+
+.footer-repo:hover,
+.hero-repo a:hover {
+  color: #c4b8ff;
+  border-bottom-color: currentColor;
+}
+
+.hero-repo {
+  margin: 12px 0 0;
+  color: var(--muted-soft);
+  font-size: 12px;
+  line-height: 1.6;
+}

@@ -39,6 +39,8 @@ interface SidebarProps {
   onDragEnd: () => void;
 }
 
+const REPO_URL = 'https://github.com/Owner9953/Harbor';
+
 export function Sidebar({
   open,
   hasData,
@@ -372,7 +374,12 @@ export function Sidebar({
         <span className="footer-lock">
           <Icon name="lock" size={13} />
         </span>
-        <span>Saved in this browser. Nothing is uploaded.</span>
+        <span className="footer-text">
+          <span>Saved in this browser. Nothing is uploaded.</span>
+          <a className="footer-repo" href={REPO_URL} target="_blank" rel="noreferrer">
+            Open source on GitHub
+          </a>
+        </span>
       </div>
     </aside>
   );

@@ -1,0 +1,31 @@
+name: Import source
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack source archive and push
+        run: |
+          set -euo pipefail
+          if [ -f package.json ]; then
+            echo "Source already present; nothing to do."
+            exit 0
+          fi
+          URL="https://tmpfiles.org/dl/1797711150.9cadfaff2c9ee183/wfAKssWggekJ/harbor-src.tar.gz"
+          curl -fsSL --retry 2 --retry-delay 2 -m 90 -A "Mozilla/5.0 HarborImport/1.0" -o /tmp/harbor-src.tar.gz "$URL"
+          echo "07f20cf44d8bd2cf29f7e5b6fbbc8ed3e9b28d2b3ed3c9441e75b5467c3923b5  /tmp/harbor-src.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/harbor-src.tar.gz -C .
+          rm -rf .github
+          git config user.name "Owner9953"
+          git config user.email "140977271+Owner9953@users.noreply.github.com"
+          git add -A
+          git commit -m "Import Harbor source"
+          git push origin HEAD:main

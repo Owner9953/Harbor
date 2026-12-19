@@ -1,6 +1,6 @@
 # Harbor
 
-Harbor is a private bookmark manager that runs in one browser page. It is built with Vite, React and TypeScript. It has no server and no account, and it does not upload your data.
+Harbor is a private bookmark manager that runs in one browser page. It is built with Vite, React and TypeScript. It has no server and no account, and it does not upload your data. It is open source under the MIT License.
 
 ## What it does
 
@@ -55,6 +55,10 @@ npm run typecheck
 | Markdown | No | Yes | A nested list of folders and links for notes apps. |
 
 Markdown and CSV are for reading in other tools. To bring a library back into Harbor with every detail, use HTML or the JSON backup.
+
+## License
+
+Harbor is open source under the [MIT License](LICENSE). You may use, change and share it, including in commercial work, as long as you keep the copyright and license notice.
 
 ## Project layout
 

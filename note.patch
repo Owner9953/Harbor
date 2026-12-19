@@ -1,0 +1,93 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index c7ab719..829f9b1 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -190,6 +190,8 @@ interface ConfirmState {
+   onConfirm: () => void;
+ }
+ 
++const REPO_URL = 'https://github.com/Owner9953/Harbor';
++
+ const SORT_OPTIONS: { value: SortMode; label: string; name: string }[] = [
+   { value: 'manual', label: 'Sort: Manual', name: 'manual order' },
+   { value: 'title-asc', label: 'Sort: Title A–Z', name: 'Title A–Z' },
+@@ -2938,6 +2940,13 @@ export default function App() {
+                 In your browser, open the bookmarks manager, choose Export, and save the HTML file.
+                 Multiple files merge into one tree.
+               </p>
++              <p className="hero-repo">
++                Harbor is open source. See the code on{' '}
++                <a href={REPO_URL} target="_blank" rel="noreferrer">
++                  GitHub
++                </a>
++                .
++              </p>
+             </section>
+           </div>
+         )}
+diff --git a/src/components/Sidebar.tsx b/src/components/Sidebar.tsx
+index 8aebfdc..303905d 100644
+--- a/src/components/Sidebar.tsx
++++ b/src/components/Sidebar.tsx
+@@ -39,6 +39,8 @@ interface SidebarProps {
+   onDragEnd: () => void;
+ }
+ 
++const REPO_URL = 'https://github.com/Owner9953/Harbor';
++
+ export function Sidebar({
+   open,
+   hasData,
+@@ -372,7 +374,12 @@ export function Sidebar({
+         <span className="footer-lock">
+           <Icon name="lock" size={13} />
+         </span>
+-        <span>Saved in this browser. Nothing is uploaded.</span>
++        <span className="footer-text">
++          <span>Saved in this browser. Nothing is uploaded.</span>
++          <a className="footer-repo" href={REPO_URL} target="_blank" rel="noreferrer">
++            Open source on GitHub
++          </a>
++        </span>
+       </div>
+     </aside>
+   );
+diff --git a/src/styles.css b/src/styles.css
+index c33db7b..6c8bd88 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -3173,3 +3173,34 @@ button.note-indicator:hover {
+     animation: none;
+   }
+ }
++
++/* -------------------------------------------------------------------------- */
++/*  Open-source note                                                          */
++/* -------------------------------------------------------------------------- */
++
++.footer-text {
++  display: flex;
++  flex-direction: column;
++  gap: 2px;
++}
++
++.footer-repo,
++.hero-repo a {
++  width: fit-content;
++  color: #a79af0;
++  text-decoration: none;
++  border-bottom: 1px solid rgba(167, 154, 240, 0.35);
++}
++
++.footer-repo:hover,
++.hero-repo a:hover {
++  color: #c4b8ff;
++  border-bottom-color: currentColor;
++}
++
++.hero-repo {
++  margin: 12px 0 0;
++  color: var(--muted-soft);
++  font-size: 12px;
++  line-height: 1.6;
++}
